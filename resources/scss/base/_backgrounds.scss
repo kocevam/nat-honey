@@ -1,0 +1,18 @@
+@use "../abstracts/variables";
+
+/*-------------------------------------------------------------------------------*/
+/*#BACKGROUNDS*/
+/*-------------------------------------------------------------------------------*/
+
+.bg {
+    &--properties {
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+
+    // Colors
+    &--white { background-color: variables.$primary; }
+
+    // Images
+}

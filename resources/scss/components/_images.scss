@@ -1,0 +1,34 @@
+/*----------------------------------------------------------------------------*/
+/*#IMAGES STYLE*/
+/*----------------------------------------------------------------------------*/
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.img {
+
+    // General image style
+    &--style {
+        display: block;
+        border-radius: 5px;
+        margin-bottom: 30px;
+    }
+
+    // Style for the floated left images
+    &--left {
+        float: left;
+        margin-right: 30px;
+
+        &.mr--20 { @extend .mr--20; }
+    }
+
+    // Style for the floated right images
+    &--right {
+        float: right;
+        margin-left: 30px;
+
+        &.ml--20 { @extend .ml--20; }
+    }
+}

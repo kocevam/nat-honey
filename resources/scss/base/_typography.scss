@@ -1,0 +1,55 @@
+@use "../abstracts/variables";
+
+/*-------------------------------------------------------------------------------*/
+/*#TYPOGRAPHY*/
+/*-------------------------------------------------------------------------------*/
+
+body {
+  font-family: variables.$ff-primary;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: variables.$ff-secondary;
+  line-height: 1.6;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 { }
+
+h2 { }
+
+h3 { }
+
+h4 { }
+
+h5 { }
+
+h6 { }
+
+
+ul,
+ol {
+  font-size: 0;
+  line-height: 0;
+}
+
+p,
+ol li,
+ul li {
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+sup {
+  top: p10px;
+  font-size: 60%;
+}

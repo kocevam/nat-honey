@@ -1,0 +1,33 @@
+@use "../abstracts/variables";
+
+/*----------------------------------------------------------------------------*/
+/*#BUTTON STYLE*/
+/*----------------------------------------------------------------------------*/
+$btn-primary-bg: variables.$primary;
+$btn-primary-color: variables.$primary;
+$btn-secondary-bg: variables.$secondary;
+$btn-secondary-color: variables.$primary;
+
+.btn {
+    // Button modifiers
+    &--primary {
+        background-color: $btn-primary-bg;
+        color: $btn-primary-color;
+    }
+
+    &--secondary {
+        background-color: $btn-secondary-bg;
+        color: $btn-secondary-color;
+    }
+
+    // Button size
+    &--xl { }
+
+    &--lg { }
+
+    &--md { }
+
+    &--sm { }
+
+    &--xs { }
+}

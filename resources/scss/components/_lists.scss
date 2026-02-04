@@ -1,0 +1,81 @@
+@use "../abstracts/variables";
+@use "../abstracts/mixins";
+
+/*----------------------------------------------------------------------------*/
+/*#LISTS STYLE*/
+/*----------------------------------------------------------------------------*/
+$list-bullet-bg: variables.$secondary;
+$list-checkmark-color: variables.$secondary;
+
+.list {
+
+    // Default list style
+    li {
+        position: relative;
+        padding-left: 20px;
+
+        &:before {
+            content: "";
+            position: absolute;
+            top:  5px;
+            left: 0;
+            width:  10px;
+            height: 10px;
+            background-color: $list-bullet-bg;
+            border-radius: 50%;
+        }
+
+        &:last-child { margin-bottom: 0; }
+    }
+
+    // List style for checkmarks
+    &--check {
+        li {
+            padding-left: 30px;
+
+            &:before {
+                content: "";
+                // Specify width and height
+                // $width:  20px;
+                // $height: 20px;
+                // $svg-color: $list-checkmark-color;
+
+                width:  20px;
+                height: 20px;
+                background-color: transparent;
+                background-repeat: no-repeat;
+                background-position: center;
+                // Checkmark Icon - Returns background-image
+                // @include mixins.add-color-to-path(variables.$check-icon, $width, $height, $svg-color);
+            }
+        }
+    }
+
+    // List style for custom ordered list
+    &--ordered {
+        counter-reset: list-num;
+
+        li {
+            counter-increment: list-num;
+
+            &::before {
+                content: counter(list-num) ".";
+                background: none;
+            }
+        }
+    }
+}
+
+// Style for the references
+.references {
+    word-break: break-all;
+    text-align: left;
+    padding-left: 40px;
+    list-style-type: decimal;
+
+    li {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 0;
+    }
+}

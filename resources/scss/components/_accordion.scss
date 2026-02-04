@@ -1,0 +1,103 @@
+@use "../abstracts/mixins";
+@use "../abstracts/variables";
+
+/*----------------------------------------------------------------------------*/
+/*#ACCORDIONS STYLE*/
+/*----------------------------------------------------------------------------*/
+
+$accordion-bg: variables.$primary;
+$accordion-header-bg: variables.$primary;
+$accordion-header-txt: variables.$primary;
+$accordion-header-txt: variables.$primary;
+$accordion-icon-color: variables.$secondary;
+
+.accordion {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+    background-color: $accordion-bg;
+    border-radius: 5px;
+    z-index: 1;
+
+    // Show first element
+    &:first-child &__content { display: block; }
+
+    // Remove margin of last item
+    &:last-child { margin-bottom: 0; }
+
+    // Accordion header
+    &__header {
+        display: flex;
+        align-items: center;
+        position: relative;
+        background-color: $accordion-header-bg;
+        color: $accordion-header-txt;
+        min-height: 60px;
+        padding: 10px 25px;
+        border-radius: 5px;
+        cursor: pointer;
+
+        @include mixins.screen(xs) { padding: 10px 15px; }
+
+        // Accordion icon
+        &::after {
+            content: "";
+            // Specify width and height for the svg
+            // $width:  20px;
+            // $height: 20px;
+            // $svg-color: $accordion-icon-color;
+
+            position: relative;
+            top:   0;
+            right: 0;
+            flex-shrink: 0;
+            width:  20px;
+            height: 20px;
+            margin-left: 25px;
+            background-color: transparent;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: transform .3s ease-in-out;
+
+            // Accordion icon - Returns background-image
+            // - For Gradient icon replace the mixin with:
+            // @include mixins.add-gradient-to-path(variables.$angle-down-icon, $width, $height, red, green, $direction);
+            // $direction = 'horizontal' | 'vertical' | 'diagonal-down' | 'diagonal-up' | 'custom'
+            // @include mixins.add-color-to-path(variables.$angle-down-icon, $width, $height, $svg-color);
+        }
+    }
+
+    // Accordion title
+    &__heading {
+        display: inline-block;
+        font-weight: 700;
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    // Accordion content
+    &__content {
+        display: none;
+        position: relative;
+        background-color: variables.$primary;
+        padding: 20px 25px;
+        overflow: hidden;
+        border-bottom-left-radius:  inherit;
+        border-bottom-right-radius: inherit;
+
+        @include mixins.screen(xs) { padding: 15px; }
+
+        // Remove margin of last paragraph
+        p:last-child { margin-bottom: 0; }
+    }
+
+    // Style for the open accordion
+    &.active {
+        .accordion__header {
+            border-bottom-left-radius:  0;
+            border-bottom-right-radius: 0;
+
+            &::after { transform: rotate(180deg); }
+        }
+    }
+}

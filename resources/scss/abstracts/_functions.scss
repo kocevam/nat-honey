@@ -1,0 +1,17 @@
+@use 'sass:math';
+@use 'sass:color';
+@use 'sass:string';
+
+@function rem($size) {
+  @return math.div($size, 16px * 1rem);
+}
+
+// Add percentage of white to a color
+@function tint($color, $percent) {
+  @return color.mix(white, $color, $percent);
+}
+
+// Add percentage of black to a color
+@function shade($color, $percent) {
+  @return color.mix(black, $color, $percent);
+}
